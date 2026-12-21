@@ -2,8 +2,8 @@
 pkgbase=networkmanager-tailscale
 pkgname=(networkmanager-tailscale networkmanager-tailscale-plasma)
 pkgver=0.1.6
-pkgrel=1
-_plasmanm_ver=6.8.3
+pkgrel=2
+_plasmanm_ver=6.8.4
 pkgdesc="NetworkManager VPN plugin for Tailscale"
 arch=(x86_64)
 url="https://github.com/Amphero/networkmanager-tailscale"
@@ -15,7 +15,7 @@ source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "plasma-nm-v$_plasmanm_ver.tar.gz::https://invent.kde.org/plasma/plasma-nm/-/archive/v$_plasmanm_ver/plasma-nm-v$_plasmanm_ver.tar.gz"
         networkmanager-tailscale-plasma.hook)
 sha256sums=('df2c3ee7eeda6bbbefdccd473ba580f328ba05b1eb61c92b092e1cb2ae2e3f5c'
-            '63238776b672248c3131570ffdfca6d44def24f998426c323c4002fbf2246912'
+            'cb7aeeb4bbed448ae50408bd5f3b718a7f3209bc739ccf9b4e349f8fe5218f20'
             '69e523bae84d0c04debcc25d345ae0c52d478072ba39fdbb76f59d390ccaf6d5')
 
 prepare() {
