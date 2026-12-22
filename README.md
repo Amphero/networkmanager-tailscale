@@ -63,13 +63,20 @@ Prebuilt x86_64 packages are attached to the
 
 On Debian, Ubuntu and Fedora `tailscale` comes from the
 [Tailscale repos](https://tailscale.com/download/linux). You need the
-daemon and the editor for your desktop, the lines below install all
-packages of a release:
+daemon and the editor for your desktop. To install all packages for your
+distribution, run the matching command in the download directory or in
+`dist/` after a local build:
 
 ```sh
-sudo pacman -U ./networkmanager-tailscale-*.pkg.tar.zst      # Arch
-sudo apt install ./network-manager-tailscale*_amd64.deb      # Debian, Ubuntu
-sudo dnf install ./NetworkManager-tailscale*.rpm             # Fedora
+sudo pacman -U ./networkmanager-tailscale-*.pkg.tar.zst             # Arch
+sudo apt install ./network-manager-tailscale*deb13_amd64.deb        # Debian 13
+sudo apt install ./network-manager-tailscale*ubuntu26.04_amd64.deb  # Ubuntu 26.04
+sudo dnf install ./NetworkManager-tailscale*.rpm                    # Fedora
+```
+
+Then reload systemd and restart NetworkManager:
+
+```sh
 sudo systemctl daemon-reload && sudo systemctl restart NetworkManager
 ```
 
