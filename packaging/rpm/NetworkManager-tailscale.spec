@@ -1,10 +1,10 @@
 # the plasma plugin needs the plasma-nm sources of the installed version,
 # tools/build-rpm.sh passes it in
-%{!?plasmanm_version: %global plasmanm_version 6.8.3}
+%{!?plasmanm_version: %global plasmanm_version 6.8.4}
 
 Name:           NetworkManager-tailscale
 Version:        0.1.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        NetworkManager VPN plugin for Tailscale
 License:        GPL-2.0-or-later
 URL:            https://github.com/Amphero/networkmanager-tailscale
@@ -93,5 +93,8 @@ make -f build.mk check NM_LIBEXECDIR=%{_libexecdir}
 %{_libdir}/qt6/plugins/plasma/network/vpn/plasmanetworkmanagement_tailscaleui.so
 
 %changelog
+* Fri Jan 01 2027 Amphero <301399868+Amphero@users.noreply.github.com> - 0.1.6-2
+- Rebuild for plasma-nm 6.8.4
+
 * Mon Nov 23 2026 Amphero <301399868+Amphero@users.noreply.github.com> - 0.1.6-1
 - RPM packages, GTK3 editor
