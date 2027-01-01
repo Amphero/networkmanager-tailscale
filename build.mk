@@ -3,6 +3,7 @@
 CC     ?= gcc
 CXX    ?= g++
 CFLAGS ?= -O2 -Wall -Wextra -Wno-unused-parameter
+CXXFLAGS ?= -O2 -Wall
 DIST   := dist
 
 # Install layout. The defaults fit Arch and Debian/Ubuntu, Fedora needs
@@ -79,7 +80,7 @@ $(DIST)/plasmanetworkmanagement_tailscaleui.so: plasma/tailscaleui.cpp $(LOCALAP
 	    plasma/tailscaleui.cpp -o $(DIST)/tailscaleui.moc
 	$(CC) $(CFLAGS) -fPIC -Ishared -c $(LOCALAPI) -o $(DIST)/localapi.o \
 	    $$(pkg-config --cflags libnm libcurl)
-	$(CXX) -O2 -Wall -std=c++17 -fPIC -shared -Ishared $(PLASMA_INC) -I$(DIST) -o $@ \
+	$(CXX) $(CXXFLAGS) -std=c++17 -fPIC -shared -Ishared $(PLASMA_INC) -I$(DIST) -o $@ \
 	    plasma/tailscaleui.cpp $(DIST)/localapi.o \
 	    $$(pkg-config --cflags --libs $(PLASMA_PKGS)) \
 	    -lKF6CoreAddons -lKF6WidgetsAddons -lKF6NetworkManagerQt \
@@ -90,7 +91,7 @@ $(DIST)/plasmanetworkmanagement_tailscaleui.so: plasma/tailscaleui.cpp $(LOCALAP
 # after a Plasma update (same target path and name).
 $(DIST)/plasmanetworkmanagement_tailscaleui-stub.so: plasma/stub.cpp plasma/plasmanetworkmanagement_tailscaleui.json | $(DIST)
 	$(MOC) plasma/stub.cpp -o $(DIST)/stub.moc
-	$(CXX) $(CFLAGS) -std=c++17 -fPIC -shared -Iplasma -I$(DIST) -o $@ plasma/stub.cpp \
+	$(CXX) $(CXXFLAGS) -std=c++17 -fPIC -shared -Iplasma -I$(DIST) -o $@ plasma/stub.cpp \
 	    $$(pkg-config --cflags --libs Qt6Core) $(LDFLAGS)
 	rm -f $(DIST)/stub.moc
 
