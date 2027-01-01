@@ -326,6 +326,13 @@ private:
             else
                 finishLogin(QStringLiteral("Could not grant LocalAPI access (authentication cancelled?)."));
         });
+        connect(proc, &QProcess::errorOccurred, this, [this, proc](QProcess::ProcessError error) {
+            /* finished() is not emitted when the process never started */
+            if (error != QProcess::FailedToStart)
+                return;
+            proc->deleteLater();
+            finishLogin(QStringLiteral("Could not run pkexec to grant LocalAPI access."));
+        });
         m_loginStatus->setText(QStringLiteral("Granting LocalAPI access (system authentication)…"));
         proc->start(QStringLiteral("pkexec"), {QStringLiteral("tailscale"), QStringLiteral("set"), QStringLiteral("--operator=") + KUser().loginName()});
     }
