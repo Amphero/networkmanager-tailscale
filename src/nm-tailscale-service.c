@@ -462,6 +462,8 @@ connect_patch_cb (GObject *source, GAsyncResult *result, gpointer user_data)
 		goto out;
 	if (!resp) {
 		g_warning ("applying the connection prefs failed: %s", error->message);
+		/* after a timeout tailscaled may have applied them anyway */
+		apply_rollback (self);
 		nm_vpn_service_plugin_failure (NM_VPN_SERVICE_PLUGIN (self), NM_VPN_PLUGIN_FAILURE_CONNECT_FAILED);
 		goto out;
 	}
