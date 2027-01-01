@@ -1,3 +1,9 @@
+network-manager-tailscale (0.1.7-1) unstable; urgency=medium
+
+  * Add the missing curl, iproute2 and procps dependencies.
+
+ -- Amphero <301399868+Amphero@users.noreply.github.com>  Fri, 01 Jan 2027 12:36:04 +0100
+
 network-manager-tailscale (0.1.6-1) unstable; urgency=medium
 
   * Debian and Ubuntu packages, GTK3 editor.
