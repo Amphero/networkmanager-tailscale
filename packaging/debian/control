@@ -26,7 +26,8 @@ Rules-Requires-Root: no
 
 Package: network-manager-tailscale
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, network-manager, tailscale
+Depends: ${shlibs:Depends}, ${misc:Depends}, network-manager, tailscale,
+         curl, iproute2, procps
 Suggests: network-manager-tailscale-gnome, network-manager-tailscale-plasma
 Description: NetworkManager VPN plugin for Tailscale
  Connects and disconnects Tailscale through NetworkManager, using the
