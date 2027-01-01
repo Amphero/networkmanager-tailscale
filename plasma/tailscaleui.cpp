@@ -198,11 +198,19 @@ private:
                 if (!peer.value(QLatin1String("ExitNodeOption")).toBool())
                     continue;
                 const QString ip = firstV4(peer, "TailscaleIPs");
-                /* the stored exit node may already sit in the list */
-                if (ip.isEmpty() || m_exitNode->findData(ip) >= 0)
+                if (ip.isEmpty())
                     continue;
-                m_exitNode->addItem(QStringLiteral("%1 (%2)").arg(peer.value(QLatin1String("HostName")).toString(), ip), ip);
-                m_exitIds << peer.value(QLatin1String("ID")).toString();
+                const QString label = QStringLiteral("%1 (%2)").arg(peer.value(QLatin1String("HostName")).toString(), ip);
+                const QString id = peer.value(QLatin1String("ID")).toString();
+                /* the stored exit node is already listed, but only by IP */
+                const int idx = m_exitNode->findData(ip);
+                if (idx >= 0) {
+                    m_exitNode->setItemText(idx, label);
+                    m_exitIds[idx] = id;
+                    continue;
+                }
+                m_exitNode->addItem(label, ip);
+                m_exitIds << id;
             }
             m_peersLoaded = true;
             if (m_pendingPrefill)
