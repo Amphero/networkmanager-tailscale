@@ -14,7 +14,7 @@ makedepends=(gcc make pkgconf glib2-devel libnm gtk3 gtk4 json-glib curl qt6-bas
 source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz"
         "plasma-nm-v$_plasmanm_ver.tar.gz::https://invent.kde.org/plasma/plasma-nm/-/archive/v$_plasmanm_ver/plasma-nm-v$_plasmanm_ver.tar.gz"
         networkmanager-tailscale-plasma.hook)
-sha256sums=('df2c3ee7eeda6bbbefdccd473ba580f328ba05b1eb61c92b092e1cb2ae2e3f5c'
+sha256sums=('199621c0fdf2d9d7b187552882bbfa5f1bf8fddd6d8899a7ac5f7b64fd863fe9'
             'cb7aeeb4bbed448ae50408bd5f3b718a7f3209bc739ccf9b4e349f8fe5218f20'
             '69e523bae84d0c04debcc25d345ae0c52d478072ba39fdbb76f59d390ccaf6d5')
 
