@@ -356,7 +356,7 @@ private:
         if (m_pollBusy)
             return;
         m_pollBusy = true;
-        localapiCallAsync(this, "GET", "/localapi/v0/status", QByteArray(), [this](const QByteArray &resp, long) {
+        localapiCallAsync(this, "GET", "/localapi/v0/status?peers=false", QByteArray(), [this](const QByteArray &resp, long) {
             m_pollBusy = false;
             if (!m_pollTimer->isActive())
                 return; /* the login already finished */

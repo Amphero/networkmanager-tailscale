@@ -500,7 +500,7 @@ login_tick_cb (gpointer user_data)
 	}
 	if (!self->login_call_busy) {
 		self->login_call_busy = TRUE;
-		nm_tailscale_localapi_call_async ("GET", "/localapi/v0/status", NULL, 2500,
+		nm_tailscale_localapi_call_async ("GET", "/localapi/v0/status?peers=false", NULL, 2500,
 		                                  self->cancellable, login_status_cb, g_object_ref (self));
 	}
 	return G_SOURCE_CONTINUE;

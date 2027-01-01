@@ -35,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         self._log_req()
-        if self.path == "/localapi/v0/status":
+        if self.path.split("?")[0] == "/localapi/v0/status":
             if not state["logged_in"]:
                 self._reply({"BackendState": "NeedsLogin"})
             elif state["want_running"]:

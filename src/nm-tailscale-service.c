@@ -322,7 +322,7 @@ monitor_tick_cb (gpointer user_data)
 
 	if (!self->call_busy) {
 		self->call_busy = TRUE;
-		nm_tailscale_localapi_call_async ("GET", "/localapi/v0/status", NULL, 2000,
+		nm_tailscale_localapi_call_async ("GET", "/localapi/v0/status?peers=false", NULL, 2000,
 		                                  self->cancellable, monitor_done_cb, g_object_ref (self));
 	}
 	return G_SOURCE_CONTINUE;
@@ -403,7 +403,7 @@ poll_tick_cb (gpointer user_data)
 	}
 	if (!self->call_busy) {
 		self->call_busy = TRUE;
-		nm_tailscale_localapi_call_async ("GET", "/localapi/v0/status", NULL, 2000,
+		nm_tailscale_localapi_call_async ("GET", "/localapi/v0/status?peers=false", NULL, 2000,
 		                                  self->cancellable, poll_done_cb, g_object_ref (self));
 	}
 	return G_SOURCE_CONTINUE;
@@ -577,7 +577,7 @@ real_connect (NMVpnServicePlugin *plugin, NMConnection *connection, GError **err
 	self->sent_auth_key = FALSE;
 	self->connect_start = g_get_monotonic_time ();
 
-	nm_tailscale_localapi_call_async ("GET", "/localapi/v0/status", NULL, 2000,
+	nm_tailscale_localapi_call_async ("GET", "/localapi/v0/status?peers=false", NULL, 2000,
 	                                  self->cancellable, connect_status_cb, g_object_ref (self));
 	return TRUE;
 }
