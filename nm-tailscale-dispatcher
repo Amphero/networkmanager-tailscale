@@ -19,6 +19,9 @@ tailscale_vpns() {
 	done
 }
 
+uuid=$(tailscale_vpns | head -n 1)
+[ -n "$uuid" ] || exit 0
+
 # right after boot the LocalAPI may not answer yet
 prefs=
 for _ in 1 2 3 4 5 6 7 8 9 10; do
@@ -28,6 +31,4 @@ done
 printf '%s' "$prefs" | grep -q '"WantRunning": *true' || exit 0
 
 [ -n "$(tailscale_vpns --active)" ] && exit 0
-uuid=$(tailscale_vpns | head -n 1)
-[ -n "$uuid" ] || exit 0
 exec nmcli --wait 0 connection up uuid "$uuid"
